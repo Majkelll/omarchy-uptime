@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.majkelll.omarchy-uptime",
   "name": "Uptime",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Majkelll",
   "license": "MIT",
   "description": "Watch the sites you care about from the Omarchy bar, with outage history and a notification when one stops answering",
