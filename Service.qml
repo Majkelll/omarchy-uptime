@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import "Model.js" as Model
 
 // The headless half of the plugin: it owns the watched sites, the schedule,
@@ -225,7 +226,7 @@ Item {
 
   FileView {
     id: themeColors
-    path: Color.currentThemePath + "/colors.toml"
+    path: Commons.Color.currentThemePath + "/colors.toml"
     watchChanges: true
     printErrors: false
     onFileChanged: reload()
@@ -237,7 +238,7 @@ Item {
   // which a file watch does not necessarily see. The shell's own palette
   // changing is the reliable signal that a new theme has landed.
   Connections {
-    target: Color
+    target: Commons.Color
     function onAccentChanged() { themeColors.reload() }
     function onBackgroundChanged() { themeColors.reload() }
     function onForegroundChanged() { themeColors.reload() }

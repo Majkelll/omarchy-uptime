@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -69,7 +70,7 @@ Panel {
   property int selectedIndex: 0
   property bool cursorActive: false
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
   readonly property color dim: Qt.darker(foreground, 1.45)
   readonly property color faint: Qt.darker(foreground, 1.7)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
@@ -101,8 +102,8 @@ Panel {
   }
 
   function colorForState(state) {
-    if (state === "down") return Color.urgent
-    if (state === "up") return Color.accent
+    if (state === "down") return Commons.Color.urgent
+    if (state === "up") return Commons.Color.accent
     return root.faint
   }
 
@@ -322,7 +323,7 @@ Panel {
     hasCursor: selected
     current: activeRow
     foreground: root.foreground
-    accent: Color.accent
+    accent: Commons.Color.accent
 
     onSelectedChanged: if (selected) scrollArea.ensureVisible(rowSurface)
 
@@ -494,7 +495,7 @@ Panel {
                   ? root.faint
                   : (root.networkOffline
                     ? root.warningColor
-                    : (root.summary.state === "down" ? Color.urgent : root.foreground))
+                    : (root.summary.state === "down" ? Commons.Color.urgent : root.foreground))
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.display
               }
@@ -508,7 +509,7 @@ Panel {
                   iconText: root.paused ? "󰐊" : "󰏤"
                   tooltipText: root.paused ? "Start checking again" : "Stop checking"
                   foreground: root.foreground
-                  hoverColor: Color.accent
+                  hoverColor: Commons.Color.accent
                   fontFamily: root.fontFamily
                   enabled: root.sites.length > 0
                   opacity: enabled ? 1 : 0.4
@@ -519,7 +520,7 @@ Panel {
                   iconText: "󰑐"
                   tooltipText: "Check every site now"
                   foreground: root.foreground
-                  hoverColor: Color.accent
+                  hoverColor: Commons.Color.accent
                   fontFamily: root.fontFamily
                   enabled: !root.checking && !root.paused && root.sites.length > 0
                   opacity: enabled ? 1 : 0.4
@@ -663,7 +664,7 @@ Panel {
               visible: text !== ""
               width: parent.width
               text: root.errorText
-              color: Color.urgent
+              color: Commons.Color.urgent
               font.family: root.fontFamily
               font.pixelSize: Style.font.caption
               wrapMode: Text.WordWrap
@@ -683,7 +684,7 @@ Panel {
           Text {
             visible: text !== ""
             text: root.configError
-            color: Color.urgent
+            color: Commons.Color.urgent
             font.family: root.fontFamily
             font.pixelSize: Style.font.caption
             width: parent.width
@@ -791,7 +792,7 @@ Panel {
                       Text {
                         width: parent.width
                         text: Model.statusLine(siteEntry.modelData, siteEntry.record, root.nowMs)
-                        color: siteEntry.state === "down" ? Color.urgent : root.faint
+                        color: siteEntry.state === "down" ? Commons.Color.urgent : root.faint
                         font.family: root.fontFamily
                         font.pixelSize: Style.font.caption
                         elide: Text.ElideRight
@@ -812,7 +813,7 @@ Panel {
                         iconText: "󰏫"
                         tooltipText: "Edit " + Model.labelFor(siteEntry.modelData)
                         foreground: root.foreground
-                        hoverColor: Color.accent
+                        hoverColor: Commons.Color.accent
                         fontFamily: root.fontFamily
                         onClicked: root.startEdit(siteEntry.modelData)
                       }
@@ -821,7 +822,7 @@ Panel {
                         iconText: "󰏌"
                         tooltipText: "Open " + Model.targetUrl(siteEntry.modelData)
                         foreground: root.foreground
-                        hoverColor: Color.accent
+                        hoverColor: Commons.Color.accent
                         fontFamily: root.fontFamily
                         onClicked: root.openSite(siteEntry.modelData)
                       }
@@ -831,7 +832,7 @@ Panel {
                         iconText: "󰅙"
                         tooltipText: "Stop watching"
                         foreground: root.foreground
-                        hoverColor: Color.urgent
+                        hoverColor: Commons.Color.urgent
                         fontFamily: root.fontFamily
                         onClicked: root.removeSite(siteEntry.modelData.id)
                       }
@@ -878,7 +879,7 @@ Panel {
                           anchors.left: parent.left
                           anchors.verticalCenter: parent.verticalCenter
                           text: Model.outageLabel(modelData, root.nowMs)
-                          color: modelData.endedAt <= 0 ? Color.urgent : root.dim
+                          color: modelData.endedAt <= 0 ? Commons.Color.urgent : root.dim
                           font.family: root.fontFamily
                           font.pixelSize: Style.font.caption
                         }
@@ -1076,7 +1077,7 @@ Panel {
                   Text {
                     visible: text !== ""
                     text: root.draftError
-                    color: Color.urgent
+                    color: Commons.Color.urgent
                     font.family: root.fontFamily
                     font.pixelSize: Style.font.caption
                     width: parent.width

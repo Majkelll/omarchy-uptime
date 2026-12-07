@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -109,7 +110,7 @@ BarWidget {
     text: root.paused ? "󰏤" : "󰐰"
     fontSize: Style.font.icon
     active: root.alerting || root.offline
-    activeColor: root.offline ? root.warningColor : (bar ? bar.urgent : Color.urgent)
+    activeColor: root.offline ? root.warningColor : (bar ? bar.urgent : Commons.Color.urgent)
     dimmed: root.waiting || root.paused
     tooltipText: root.tooltip
     onPressed: function(mouseButton) {
